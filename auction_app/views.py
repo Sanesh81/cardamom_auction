@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 
 def home(request):
     auctions = Auction.objects.filter(is_active=True)
-    return render(request, 'auction_app/home.html', {'auctions': auctions})
+    return render(request, 'auction_app/index.html', {'auctions': auctions})
 
 def user_login(request):
     if request.method == 'POST':
@@ -24,7 +24,7 @@ from django.shortcuts import redirect
 
 def user_logout(request):
     logout(request)
-    return redirect('home')  # or any named URL where you want to redirect
+    return redirect('index')  # or any named URL where you want to redirect
 
 
 def user_register(request):
