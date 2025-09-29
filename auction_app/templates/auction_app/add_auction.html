@@ -1,0 +1,35 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% block content %}
+<h2>Add Auction</h2>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Create Auction</button>
+</form>
+{% endblock %} {% endcomment %}
+
+
+
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Add Auction</h2>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-sm-8 col-12">
+      <div class="card shadow-sm p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-block">
+              Create Auction
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

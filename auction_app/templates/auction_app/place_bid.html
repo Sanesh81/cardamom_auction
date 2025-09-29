@@ -1,0 +1,68 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% block content %}
+<h2>Bid on {{ auction.product_name }}</h2>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit Bid</button>
+</form>
+{% endblock %} {% endcomment %}
+
+
+
+{% extends 'auction_app/base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4 animate__animated animate__fadeInDown">📢 Bid on <span class="text-gradient">{{ auction.product_name }}</span></h2>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg animate__animated animate__fadeInUp bid-form-card">
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-gradient w-100 mt-3">💰 Submit Bid</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+  .bid-form-card {
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffffff, #f9f9ff);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .bid-form-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+
+  .btn-gradient {
+    background: linear-gradient(90deg, #ff758c, #ff7eb3, #ff9770);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gradient:hover {
+    background: linear-gradient(90deg, #ff9770, #ff7eb3, #ff758c);
+    transform: scale(1.05);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #ff7eb3, #ff758c, #ff9770);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>
+{% endblock %}

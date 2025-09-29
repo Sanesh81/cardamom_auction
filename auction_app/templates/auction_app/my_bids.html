@@ -1,0 +1,62 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% block content %}
+<h2>Your Bids</h2>
+<ul>
+  {% for bid in bids %}
+    <li>{{ bid.auction.product_name }} — ₹{{ bid.bid_amount }} on {{ bid.bid_time }}</li>
+  {% empty %}
+    <li>You haven't placed any bids yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %} {% endcomment %}
+
+
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4 animate__animated animate__fadeInDown">💰 Your Bids</h2>
+
+  {% if bids %}
+    <div class="row g-4">
+      {% for bid in bids %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card bid-card shadow-lg animate__animated animate__fadeInUp">
+          <div class="card-body">
+            <h5 class="card-title text-gradient">{{ bid.auction.product_name }}</h5>
+            <p class="card-text mb-1"><strong>Bid Amount:</strong> ₹{{ bid.bid_amount }}</p>
+            <p class="card-text text-muted"><small>Placed on: {{ bid.bid_time }}</small></p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center mt-5 animate__animated animate__fadeIn">
+      <p class="text-muted fs-5">🙁 You haven’t placed any bids yet.</p>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+  .bid-card {
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffffff, #f9f9ff);
+    transition: all 0.3s ease-in-out;
+  }
+  .bid-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+
+  /* Gradient Title */
+  .text-gradient {
+    background: linear-gradient(90deg, #ff7eb3, #ff758c, #ff9770);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>
+{% endblock %}
+

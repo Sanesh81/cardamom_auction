@@ -1,0 +1,49 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% extends 'auction_app/base.html' %}
+{% block content %}
+<h2>All Active Auctions</h2>
+
+<ul>
+  {% for auc in auctions %}
+    <li>
+      <a href="{% url 'auction_detail' auc.id %}">{{ auc.product_name }}</a> —
+      ₹{{ auc.min_price }} on {{ auc.auction_date }}
+    </li>
+  {% empty %}
+    <li>No auctions available.</li>
+  {% endfor %}
+</ul>
+{% endblock %} {% endcomment %}
+
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">All Active Auctions</h2>
+
+  <div class="row">
+    {% for auc in auctions %}
+      <div class="col-md-4 col-sm-6 col-12 mb-4">
+        <div class="card shadow h-100">
+          <div class="card-body">
+            <h5 class="card-title">
+              <a href="{% url 'auction_detail' auc.id %}" class="text-decoration-none">
+                {{ auc.product_name }}
+              </a>
+            </h5>
+            <p class="card-text">
+              Minimum Bid: <strong>₹{{ auc.min_price }}</strong><br>
+              Auction Date: {{ auc.auction_date }}
+            </p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          No auctions available.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

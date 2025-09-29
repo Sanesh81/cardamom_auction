@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% comment %} {% block content %}
+<h2>ലേലങ്ങൾ</h2>
+<table border="1">
+<tr>
+    <th>ഉൽപ്പന്നം</th><th>ന്യുന്തം ബിഡ്</th><th>അവസാന സമയം</th><th>വിവരം</th>
+</tr>
+{% for auction in auctions %}
+<tr>
+    <td>{{ auction.product_name }}</td>
+    <td>{{ auction.min_bid }}</td>
+    <td>{{ auction.end_time }}</td>
+    <td><a href="{% url 'auction_detail' auction.id %}">കാണുക</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %} {% endcomment %}
+
+
+
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center text-primary mb-4">Auctions</h2>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Product</th>
+          <th>Minimum Bid</th>
+          <th>End Time</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for auction in auctions %}
+        <tr>
+          <td><strong>{{ auction.product_name }}</strong></td>
+          <td>₹{{ auction.min_bid }}</td>
+          <td>{{ auction.end_time }}</td>
+          <td>
+            <a href="{% url 'auction_detail' auction.id %}" 
+               class="btn btn-sm btn-outline-primary">
+              View
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center text-muted">No auctions available.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .table th, .table td {
+    vertical-align: middle;
+  }
+</style>
+{% endblock %}

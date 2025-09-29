@@ -1,0 +1,47 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% block content %}
+<h2>Your Auctions</h2>
+<ul>
+  {% for auc in auctions %}
+    <li>
+      {{ auc.product_name }} — {{ auc.auction_date }} —
+      <a href="{% url 'auction_detail' auc.id %}">View</a>
+    </li>
+  {% empty %}
+    <li>You have not listed any auctions.</li>
+  {% endfor %}
+</ul>
+{% endblock %} {% endcomment %}
+
+
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center text-primary mb-4">Your Auctions</h2>
+
+  <div class="row">
+    {% for auc in auctions %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ auc.product_name }}</h5>
+          <p class="card-text text-muted mb-2">
+            <strong>Date:</strong> {{ auc.auction_date }}
+          </p>
+          <a href="{% url 'auction_detail' auc.id %}" 
+             class="btn btn-outline-primary mt-auto">
+            View
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info text-center">
+        You have not listed any auctions.
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

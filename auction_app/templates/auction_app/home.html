@@ -1,0 +1,65 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% block content %}
+<h2>Welcome to the Cardamom Auction System</h2>
+<p>Discover and bid on live cardamom auctions!</p>
+<ul>
+  {% for auc in auctions %}
+    <li>
+      <a href="{% url 'auction_detail' auc.id %}">{{ auc.product_name }}</a> —
+      Minimum ₹{{ auc.min_price }} on {{ auc.auction_date }}
+    </li>
+  {% empty %}
+    <li>No active auctions at the moment.</li>
+  {% endfor %}
+</ul>
+{% endblock %} {% endcomment %}
+
+
+{% block content %}
+<div class="container py-4">
+  <div class="text-center mb-5">
+    <h2 class="fw-bold text-primary">🌿 Cardamom Auction Marketplace</h2>
+    <p class="text-secondary">Place your bids on premium cardamom lots today!</p>
+  </div>
+
+  {% if auctions %}
+  <div class="row g-4">
+    {% for auc in auctions %}
+    <div class="col-md-4 col-sm-6">
+      <div class="card shadow-sm border-0 h-100 auction-card">
+        <div class="card-body">
+          <h5 class="card-title text-success">{{ auc.product_name }}</h5>
+          <p class="card-text text-muted mb-1">
+            <strong>Date:</strong> {{ auc.auction_date }}
+          </p>
+          <p class="mb-3">
+            <span class="badge bg-warning text-dark">Min Bid ₹{{ auc.min_price }}</span>
+          </p>
+          <a href="{% url 'auction_detail' auc.id %}" class="btn btn-primary w-100">
+            View & Bid
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-warning text-center shadow-sm mt-4">
+    🚫 No active auctions currently available.
+  </div>
+  {% endif %}
+</div>
+
+<style>
+  /* Custom styling */
+  .auction-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #f9fdf9;
+  }
+  .auction-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+    background: #f0fff4;
+  }
+</style>
+{% endblock %}

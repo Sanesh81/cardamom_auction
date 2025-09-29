@@ -1,0 +1,93 @@
+{% extends 'auction_app/base.html' %}
+{% comment %} {% block content %}
+<h2>Login</h2>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Login</button>
+</form>
+{% endblock %} {% endcomment %}
+
+
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+  <div class="card shadow-lg border-0 p-4 login-card animate__animated animate__slideInUp">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-gradient">✨ Welcome Back</h2>
+      <p class="text-muted">Please login to continue</p>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        {{ form.username.label_tag }}
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        {{ form.password.label_tag }}
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn btn-primary w-100 glow-btn animate__animated animate__heartBeat animate__delay-1s">
+        Login
+      </button>
+    </form>
+    <div class="text-center mt-3">
+      <small>Don’t have an account? <a href="{% url 'register' %}" class="signup-link">Sign Up</a></small>
+    </div>
+  </div>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(90deg, #ff7eb3, #ff758c, #ff9770);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Card design */
+  .login-card {
+    max-width: 420px;
+    width: 100%;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff, #f0f8ff);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .login-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  /* Glowing button */
+  .glow-btn {
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0,123,255,0.6);
+    transition: all 0.3s ease-in-out;
+  }
+  .glow-btn:hover {
+    box-shadow: 0 0 20px rgba(0,123,255,0.9), 0 0 40px rgba(0,123,255,0.7);
+    transform: scale(1.05);
+  }
+
+  /* Signup link */
+  .signup-link {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+  .signup-link:hover {
+    color: #0056b3;
+    text-shadow: 0 0 8px rgba(0,123,255,0.8);
+  }
+
+  input, select, textarea {
+    border-radius: 12px !important;
+    padding: 12px !important;
+  }
+</style>
+{% endblock %}
+
